@@ -1,0 +1,101 @@
+@inject ConnectFour.GameState State
+
+<HeadContent>
+    <style>
+        :root {
+            --player1-color: #e40000 !important;
+            --player2-color: #f3b200 !important;
+        }
+        .board div.player1 {
+            background-color: #e40000 !important;
+        }
+        .board div.player2 {
+            background-color: #f3b200 !important;
+        }
+    </style>
+</HeadContent>
+
+<article>
+    @if (errorMessage != "")
+    {
+        <div class="alert alert-danger">@errorMessage</div>
+    }
+    
+    <h3>
+        @if (winner == 0 && !isTie)
+        {
+            <span>プレイヤー <span class="@(State.PlayerTurn == 1 ? "player1" : "player2")">@(State.PlayerTurn == 1 ? "赤" : "黄")</span> の番です</span>
+        }
+        else if (winner > 0)
+        {
+            <span class="alert alert-success">プレイヤー <span class="@(winner == 1 ? "player1" : "player2")">@(winner == 1 ? "赤" : "黄")</span> の勝ちです！ 🎉</span>
+        }
+        else if (isTie)
+        {
+            <span class="alert alert-info">引き分けです！ 🤝</span>
+        }
+    </h3>
+
+    <button class="btn btn-secondary" @onclick="ResetGame" style="margin-bottom: 10px;">ゲームをリセット</button>
+</article>
+
+<nav>
+    @for (byte i = 0; i < 7; i++)
+    {
+        var col = i;
+        <button class="btn btn-primary" @onclick="() => PlayPiece(col)" disabled="@(winner > 0 || isTie)">落とす</button>
+    }
+</nav>
+
+<div>
+    <div class="board">
+        @for (var i = 0; i < 42; i++)
+        {
+            <div class="@string.Format("col{0} row{1}", (i % 7) + 1, (i / 7) + 1)">
+                <div class="@(State.Board[i] == 1 ? "player1" : State.Board[i] == 2 ? "player2" : "")"></div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private int winner = 0;
+    private bool isTie = false;
+    private string errorMessage = "";
+
+    protected override void OnInitialized()
+    {
+        // 最初の状態を読み込む
+        ResetGame();
+    }
+
+    private void PlayPiece(byte col)
+    {
+        errorMessage = "";
+        
+        // コマを落とす
+        int result = State.PlayPiece(col);
+        
+        if (result == -1)
+        {
+            errorMessage = "その列は満杯です！別の列を選んでください。";
+            return;
+        }
+
+        // 勝敗と引き分けのチェック
+        winner = State.CheckForWin();
+        isTie = State.CheckForTie();
+
+        // 💡 StateHasChanged を呼ぶことで、画面に赤や黄色のコマが即座に反映されます！
+        StateHasChanged();
+    }
+
+    private void ResetGame()
+    {
+        State.ResetBoard();
+        winner = 0;
+        isTie = false;
+        errorMessage = "";
+        StateHasChanged();
+    }
+}

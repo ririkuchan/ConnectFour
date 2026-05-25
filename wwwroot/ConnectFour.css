@@ -1,0 +1,71 @@
+:root {
+    --connectfour-color: #3055b3;
+    --player1-color: #e40000;
+    --player2-color: #f3b200;
+}
+
+/* ゲーム盤面の枠組み */
+div.board {
+    border: 10px solid var(--connectfour-color);
+    border-radius: 10px;
+    background-color: var(--connectfour-color);
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    grid-template-columns: repeat(7, 1fr);
+    grid-gap: 5px;
+    width: 700px;
+    height: 600px;
+}
+
+/* マス目（白丸）の基本設定 */
+div.board > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+}
+
+/* 白い背景の丸 */
+div.board > div > div {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: white;
+    transition: background-color 0.2s ease;
+}
+
+/* プレイヤー1（赤）のコマ */
+div.board div.player1 {
+    background-color: var(--player1-color) !important;
+}
+
+/* プレイヤー2（黄）のコマ */
+div.board div.player2 {
+    background-color: var(--player2-color) !important;
+}
+
+/* テキスト用のカラークラス */
+span.player1 {
+    color: var(--player1-color);
+    font-weight: bold;
+}
+
+span.player2 {
+    color: var(--player2-color);
+}
+
+/* グリッドの配置（位置指定） */
+div.board div.col1 { grid-column: 1 }
+div.board div.col2 { grid-column: 2 }
+div.board div.col3 { grid-column: 3 }
+div.board div.col4 { grid-column: 4 }
+div.board div.col5 { grid-column: 5 }
+div.board div.col6 { grid-column: 6 }
+div.board div.col7 { grid-column: 7 }
+
+div.board div.row1 { grid-row: 1 }
+div.board div.row2 { grid-row: 2 }
+div.board div.row3 { grid-row: 3 }
+div.board div.row4 { grid-row: 4 }
+div.board div.row5 { grid-row: 5 }
+div.board div.row6 { grid-row: 6 }
